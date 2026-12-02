@@ -177,7 +177,7 @@ spec:
             - name: root
               mountPath: /host/root
               readOnly: true
-            - name: updates_monitoring
+            - name: updates-monitoring
               mountPath: /var/lib/apt_upgrades_collector
               readOnly: true
       volumes:
