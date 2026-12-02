@@ -30,3 +30,9 @@
       args:
         creates: /usr/local/bin/k3s 
       when: inventory_hostname in groups['k3s_workers']
+  
+- hosts: all
+  become: true
+  tasks:
+    - name: Create task for monitoring updates
+      import_tasks: common.yaml

@@ -1,0 +1,6 @@
+[Unit]
+Description=Collect APT upgrade metrics for Prometheus textfile collector
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/get-apt-upgrades.sh

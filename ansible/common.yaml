@@ -1,0 +1,30 @@
+- name: Ensure textfile collector directory exists
+  ansible.builtin.file:
+    path: /var/lib/apt_upgrades_collector
+    state: directory
+    mode: '0755'
+    
+- name: Copy service file
+  copy:
+    src: files/get-apt-upgrades.service
+    dest: /etc/systemd/system/get-apt-upgrades.service
+    mode: '0644'
+
+- name: Copy timer file
+  copy:
+    src: files/get-apt-upgrades.timer
+    dest: /etc/systemd/system/get-apt-upgrades.timer
+    mode: '0644'
+
+- name: Copy upgrades script
+  copy:
+    src: files/get-apt-upgrades.sh
+    dest: /usr/local/bin/get-apt-upgrades.sh
+    mode: '0755'
+
+- name: Enable and start get-apt-upgrades timer
+  systemd:
+    name: get-apt-upgrades.timer
+    enabled: true
+    state: started
+    daemon_reload: true
