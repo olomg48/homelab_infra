@@ -76,7 +76,7 @@ spec:
             - name: sidecar-dashboards
               mountPath: /tmp/dashboards
         - name: grafana-sc-dashboard
-          image: quay.io/kiwigrid/k8s-sidecar:latest
+          image: quay.io/kiwigrid/k8s-sidecar:2.14.1
           env:
             - name: LABEL
               value: "grafana_dashboard"
