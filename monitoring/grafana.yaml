@@ -70,10 +70,36 @@ spec:
             - name: datasources
               mountPath: /etc/grafana/provisioning/datasources
               readOnly: true
+            - name: grafana-dashboard-provider
+              mountPath: /etc/grafana/provisioning/dashboards/dashboards.yaml
+              subPath: dashboards.yaml
+            - name: sidecar-dashboards
+              mountPath: /tmp/dashboards
+        - name: grafana-sc-dashboard
+          image: quay.io/kiwigrid/k8s-sidecar:latest
+          env:
+            - name: LABEL
+              value: "grafana_dashboard"
+            - name: LABEL_VALUE
+              value: "1"
+            - name: FOLDER
+              value: "/tmp/dashboards"
+            - name: NAMESPACE
+              value: "monitoring"
+            - name: RESOURCE
+              value: "configmap"
+          volumeMounts:
+            - name: sidecar-dashboards
+              mountPath: /tmp/dashboards
       volumes:
         - name: datasources
           configMap:
             name: grafana-datasources
+        - name: grafana-dashboard-provider
+          configMap:
+            name: grafana-dashboard-provider
+        - name: sidecar-dashboards
+          emptyDir: {}
   volumeClaimTemplates:
     - metadata:
         name: data
