@@ -190,6 +190,6 @@ spec:
         - name: root
           hostPath:
             path: /
-        - name: updates_monitoring
+        - name: updates-monitoring
           hostPath: 
             path: /var/lib/apt_upgrades_collector
