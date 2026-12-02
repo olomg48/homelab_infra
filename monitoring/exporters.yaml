@@ -144,6 +144,7 @@ spec:
           image: quay.io/prometheus/node-exporter:v1.10.2
           args:
             - --path.procfs=/host/proc
+            - --collector.textfile.directory=/var/lib/apt_upgrades_collector
             - --path.sysfs=/host/sys
             - --path.rootfs=/host/root
             - --web.listen-address=:9100
@@ -176,6 +177,9 @@ spec:
             - name: root
               mountPath: /host/root
               readOnly: true
+            - name: updates_monitoring
+              mountPath: /var/lib/apt_upgrades_collector
+              readOnly: true
       volumes:
         - name: proc
           hostPath:
@@ -186,3 +190,6 @@ spec:
         - name: root
           hostPath:
             path: /
+        - name: updates_monitoring
+          hostPath: 
+            path: /var/lib/apt_upgrades_collector
