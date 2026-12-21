@@ -57,7 +57,7 @@ spec:
       labels:
         app.kubernetes.io/name: prometheus
     spec:
-      serviceAccountName: prometheus
+      serviceAccountName: prometheus-cluster-discovery
       securityContext:
         fsGroup: 65534
       containers:
