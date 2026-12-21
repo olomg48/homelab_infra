@@ -1,0 +1,31 @@
+trivy:
+  severity: "HIGH,CRITICAL"
+  ignoreUnfixed: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+operator:
+  scanJobsConcurrentLimit: 2
+  scanJobsRetryDelay: 30s
+  configAuditScanEnabled: true
+  vulnerabilityScannerEnabled: true
+  sbomGenerationEnabled: false
+  exposedSecretScannerEnabled: false
+  rbacAssessmentScannerEnabled: false
+  infraAssessmentScannerEnabled: false
+  excludeNamespaces: "kube-system,argocd"
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 512Mi
+
+serviceMonitor:
+  enabled: false
