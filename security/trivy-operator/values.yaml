@@ -16,7 +16,7 @@ operator:
   vulnerabilityScannerEnabled: true
   sbomGenerationEnabled: false
   exposedSecretScannerEnabled: false
-  rbacAssessmentScannerEnabled: false
+  rbacAssessmentScannerEnabled: true
   infraAssessmentScannerEnabled: false
   excludeNamespaces: "kube-system,argocd"
   resources:
