@@ -8,6 +8,7 @@ trivy:
     limits:
       cpu: 500m
       memory: 1Gi
+  serverPassword: "trivy-password"
 
 operator:
   scanJobsConcurrentLimit: 2
@@ -19,6 +20,7 @@ operator:
   rbacAssessmentScannerEnabled: true
   infraAssessmentScannerEnabled: false
   excludeNamespaces: "kube-system,argocd"
+  accessGlobalSecretsAndServiceAccount: true
   resources:
     requests:
       cpu: 50m
