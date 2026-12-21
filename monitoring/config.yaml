@@ -34,21 +34,21 @@ data:
             regex: Running
           - source_labels: [__meta_kubernetes_pod_node_name]
             target_label: instance
-        - job_name: trivy-operator
-          scrape_interval: 2m
-          scrape_timeout: 30s
-          kubernetes_sd_configs:
-            - role: service
-              namespaces:
-                names:
-                  - trivy-system
-          relabel_configs:
-            - source_labels: [__meta_kubernetes_service_name]
-              action: keep
-              regex: trivy-operator
-            - source_labels: [__meta_kubernetes_service_port_name]
-              action: keep
-              regex: metrics
+      - job_name: trivy-operator
+        scrape_interval: 2m
+        scrape_timeout: 30s
+        kubernetes_sd_configs:
+          - role: service
+            namespaces:
+              names:
+                - trivy-system
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            action: keep
+            regex: trivy-operator
+          - source_labels: [__meta_kubernetes_service_port_name]
+            action: keep
+            regex: metrics
 ---
 apiVersion: v1
 kind: ConfigMap
