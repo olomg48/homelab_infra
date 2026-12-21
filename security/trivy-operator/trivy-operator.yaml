@@ -8,13 +8,13 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: https://charts.aquasecurity.github.io/trivy-operator
+    - repoURL: ghcr.io/aquasecurity/charts
       chart: trivy-operator
       targetRevision: "0.39.0"
       helm:
         releaseName: trivy-operator
         valueFiles:
-          - $values/infra/k3s/trivy-operator/values.yaml
+          - $values/security/trivy-operator/values.yaml
     - repoURL: https://github.com/olomg48/homelab_infra.git
       targetRevision: main
       ref: values
