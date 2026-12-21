@@ -8,9 +8,9 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: ghcr.io/aquasecurity/charts
-      chart: trivy-operator
-      targetRevision: "0.39.0"
+    - repoURL: https://github.com/aquasecurity/trivy-operator.git
+      path: deploy/helm
+      targetRevision: v0.37.0
       helm:
         releaseName: trivy-operator
         valueFiles:
