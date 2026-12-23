@@ -7,27 +7,7 @@ metadata:
     grafana_dashboard: "1"
 data:
   k3s-updates.json: |
-    {
-      "apiVersion": "dashboard.grafana.app/v1beta1",
-      "kind": "Dashboard",
-      "metadata": {
-        "name": "oljljkd",
-        "namespace": "default",
-        "uid": "arXuBY7BVXurrPugdYFj7RudrAaoJZ1OPHMEvIAgxd0X",
-        "resourceVersion": "7",
-        "generation": 8,
-        "creationTimestamp": "2026-12-02T14:25:39Z",
-        "labels": {
-          "grafana.app/deprecatedInternalID": "1"
-        },
-        "annotations": {
-          "grafana.app/createdBy": "user:eg42ga4ab979cd",
-          "grafana.app/updatedBy": "user:eg42ga4ab979cd",
-          "grafana.app/updatedTimestamp": "2026-12-02T16:27:58Z",
-          "grafana.app/saved-from-ui": "Grafana v12.3.1 (3a1c80ca7c)"
-        }
-      },
-      "spec": {
+      {
         "annotations": {
           "list": [
             {
@@ -280,9 +260,8 @@ data:
         },
         "timepicker": {},
         "timezone": "browser",
-        "title": "Compliance dashboard",
+        
         "uid": "oljljkd",
+        "title": "Compliance dashboard",
         "version": 8
-      },
-      "status": {}
-    }
+      }
