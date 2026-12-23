@@ -1,6 +1,5 @@
 - hosts: k3s_master
   become: true
-  gather_facts: no
   tasks:
     - name: Master setup
       shell: |
@@ -17,19 +16,26 @@
     - name: Set k3s token fact
       set_fact:
         k3s_token: "{{ k3s_token_raw['content'] | b64decode | trim }}"
-
+  
 - hosts: k3s_workers
   become: true
   tasks:
     - name: Worker setup
       shell: |
-        curl -sfL https://get.k3s.io | sh -
-      vars:
-        K3S_URL: "https://{{ groups['k3s_master'][0] }}:6443"
-        K3S_TOKEN: "{{ hostvars[groups['k3s_master'][0]]['k3s_token'] }}"
+        curl -sfL https://get.k3s.io | \
+          K3S_URL="https://{{ groups['k3s_master'][0] }}:6443" \
+          K3S_TOKEN="{{ hostvars[groups['k3s_master'][0]]['k3s_token'] }}" \
+          INSTALL_K3S_EXEC="agent" \
+          sh -
       args:
-        creates: /usr/local/bin/k3s 
+        creates: /usr/local/bin/k3s-agent
       when: inventory_hostname in groups['k3s_workers']
+
+    - name: Restart k3s-agent
+      systemd:
+        name: k3s-agent
+        state: restarted
+        daemon_reload: true
 
 - hosts: k3s_master
   become: true
@@ -42,6 +48,12 @@
       retries: 30
       delay: 5
       changed_when: false
+
+    - name: Install Helm if missing
+      shell: |
+        curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+      args:
+        creates: /usr/local/bin/helm
 
     - name: Install Cilium via Helm
       shell: |
@@ -62,8 +74,19 @@
       environment:
         KUBECONFIG: /etc/rancher/k3s/k3s.yaml
 
+    - name: Install Argo CD via Helm
+      shell: |
+        helm repo add argo https://argoproj.github.io/argo-helm --force-update
+        helm repo update
+        helm upgrade --install argocd --install argocd argo/argo-cd \
+          --namespace argocd \
+          --create-namespace \
+          --wait \
+          --timeout 300s
+      environment: "{{ kubeconfig_env }}"
+
 - hosts: all
   become: true
   tasks:
     - name: Create task for monitoring updates
-      import_tasks: common.yaml
+      import_tasks: deploy_apt_monitor_service.yaml
