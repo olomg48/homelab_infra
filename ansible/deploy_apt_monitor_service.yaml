@@ -1,5 +1,5 @@
 - name: Ensure textfile collector directory exists
-  ansible.builtin.file:
+  file:
     path: /var/lib/apt_upgrades_collector
     state: directory
     mode: '0755'

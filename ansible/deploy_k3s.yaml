@@ -1,0 +1,69 @@
+- hosts: k3s_master
+  become: true
+  gather_facts: no
+  tasks:
+    - name: Master setup
+      shell: |
+        curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --flannel-backend=none --disable-network-policy" sh -
+      args:
+        creates: /usr/local/bin/k3s
+      when: inventory_hostname in groups['k3s_master']
+
+    - name: Get token from master
+      slurp:
+        src: /var/lib/rancher/k3s/server/node-token
+      register: k3s_token_raw
+
+    - name: Set k3s token fact
+      set_fact:
+        k3s_token: "{{ k3s_token_raw['content'] | b64decode | trim }}"
+
+- hosts: k3s_workers
+  become: true
+  tasks:
+    - name: Worker setup
+      shell: |
+        curl -sfL https://get.k3s.io | sh -
+      vars:
+        K3S_URL: "https://{{ groups['k3s_master'][0] }}:6443"
+        K3S_TOKEN: "{{ hostvars[groups['k3s_master'][0]]['k3s_token'] }}"
+      args:
+        creates: /usr/local/bin/k3s 
+      when: inventory_hostname in groups['k3s_workers']
+
+- hosts: k3s_master
+  become: true
+  gather_facts: no
+  tasks:
+    - name: Wait for k3s API to respond
+      command: k3s kubectl get nodes
+      register: k3s_nodes
+      until: k3s_nodes.rc == 0
+      retries: 30
+      delay: 5
+      changed_when: false
+
+    - name: Install Cilium via Helm
+      shell: |
+        helm repo add cilium https://helm.cilium.io/ --force-update
+        helm repo update
+        helm upgrade --install cilium cilium/cilium \
+          --namespace kube-system \
+          --set ipam.mode=kubernetes \
+          --set k8sServiceHost={{ ansible_host | default(inventory_hostname) }} \
+          --set k8sServicePort=6443
+      environment:
+        KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+
+    - name: Wait for Cilium pods to be ready
+      shell: |
+        kubectl -n kube-system rollout status daemonset/cilium --timeout=300s
+        kubectl -n kube-system wait --for=condition=Ready pod -l k8s-app=cilium --timeout=300s
+      environment:
+        KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+
+- hosts: all
+  become: true
+  tasks:
+    - name: Create task for monitoring updates
+      import_tasks: common.yaml
