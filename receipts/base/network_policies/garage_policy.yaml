@@ -25,6 +25,8 @@ spec:
             - key: app.kubernetes.io/name
               operator: In
               values: ["receipt-api", "receipt-worker"]
+            matchLabels:
+              name: garage-init-job-policy
       ports:
         - protocol: TCP
-          port: 3900
+          port: 3903
