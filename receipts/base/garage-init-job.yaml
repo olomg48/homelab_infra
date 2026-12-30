@@ -8,10 +8,10 @@ metadata:
     argocd.argoproj.io/hook-delete-policy: HookSucceeded
 spec:
   template:
-    spec:
-      metadata:
+    metadata:
         labels:
           app.kubernetes.io/name: garage-init-and-create-secret
+    spec:
       serviceAccountName: secret-creator-sa 
       restartPolicy: OnFailure
       containers:
