@@ -16,3 +16,9 @@ spec:
       ports:
         - protocol: TCP
           port: 3903
+    - to:
+        - ipBlock:
+            cidr: 192.168.18.220/32
+      ports:
+        - protocol: TCP
+          port: 6443

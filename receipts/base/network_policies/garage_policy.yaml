@@ -20,11 +20,16 @@ spec:
         - protocol: TCP
           port: 9090
     - from:
-        - namespaceSelector:
+        - podSelector:
             matchExpressions:
             - key: app.kubernetes.io/name
               operator: In
               values: ["receipt-api", "receipt-worker"]
+      ports:
+        - protocol: TCP
+          port: 3900
+    - from:
+        - podSelector:
             matchLabels:
               name: garage-init-job-policy
       ports:

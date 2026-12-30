@@ -2,7 +2,8 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: garage-init-and-create-secret
-  app.kubernetes.io/name: garage-init-and-create-secret
+  labels:
+    app.kubernetes.io/name: garage-init-and-create-secret
   annotations:
     argocd.argoproj.io/hook-delete-policy: HookSucceeded
 spec:
