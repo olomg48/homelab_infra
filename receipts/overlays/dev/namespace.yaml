@@ -3,5 +3,5 @@ kind: Namespace
 metadata:
   name: receipt-dev
   labels:
-    app.kubernetes.io/part-of: receipt-tracker
     environment: dev
+    kubernetes.io/metadata.name: receipt-dev

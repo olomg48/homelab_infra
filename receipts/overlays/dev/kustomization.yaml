@@ -8,6 +8,7 @@ resources:
   - ../../base
   - postgres.yaml
   - ingress.yaml
+  - postgres_network_policy.yaml
 
 images:
   - name: receipt-tracker-backend

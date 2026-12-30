@@ -13,3 +13,7 @@ resources:
   - garage-init-job.yaml
   - rbac.yaml
   - worker-deployment.yaml
+  - base/network_policies/0_deny_all.yaml
+  - base/network_policies/1_allow_dns.yaml
+  - base/network_policies/backend_policy.yaml
+  - base/network_policies/frontend_policy.yaml
