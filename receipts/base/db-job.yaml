@@ -1,12 +1,10 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: receipt-api
+  name: db-init-job
   labels:
-    app.kubernetes.io/name: receipt-api
+    app.kubernetes.io/name: db-init-job
     app.kubernetes.io/part-of: receipt-tracker
-  annotations:
-    argocd.argoproj.io/hook: PreSync
 spec:
   template:
     metadata:
