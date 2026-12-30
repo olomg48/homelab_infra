@@ -15,4 +15,4 @@ spec:
               app.kubernetes.io/name: receipt-garage
       ports:
         - protocol: TCP
-          port: 3900
+          port: 3903
