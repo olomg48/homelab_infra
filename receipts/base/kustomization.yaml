@@ -17,3 +17,7 @@ resources:
   - network_policies/1_allow_dns.yaml
   - network_policies/backend_policy.yaml
   - network_policies/frontend_policy.yaml
+  - network_policies/garage_policy.yaml
+  - network_policies/worker_policy.yaml
+  - network_policies/garage_init_job_policy.yaml
+  - network_policies/db-job-policy.yaml
