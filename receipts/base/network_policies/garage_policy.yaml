@@ -31,7 +31,7 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              name: garage-init-job-policy
+              app.kubernetes.io/name: garage-init-and-create-secret
       ports:
         - protocol: TCP
           port: 3903
