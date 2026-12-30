@@ -19,12 +19,12 @@ spec:
               app.kubernetes.io/name: traefik
       ports:
         - protocol: TCP
-          port: 80
+          port: 8080
   egress:
     - to:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: receipt-backend
+              app.kubernetes.io/name: receipt-api
       ports:
         - protocol: TCP
           port: 8000
