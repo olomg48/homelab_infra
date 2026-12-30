@@ -5,7 +5,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: receipt-frontend
+      app.kubernetes.io/name: receipt-frontend
   policyTypes:
     - Ingress
     - Egress

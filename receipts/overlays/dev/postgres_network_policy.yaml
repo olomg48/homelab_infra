@@ -5,7 +5,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: postgres
+      app.kubernetes.io/name: receipt-postgres
   policyTypes:
     - Ingress
     - Egress

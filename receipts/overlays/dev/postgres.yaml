@@ -4,7 +4,6 @@ metadata:
   name: receipt-postgres-headless
   labels:
     app.kubernetes.io/name: receipt-postgres
-    app.kubernetes.io/part-of: receipt-tracker
 spec:
   clusterIP: None
   selector:
