@@ -9,8 +9,8 @@ metadata:
 spec:
   template:
     metadata:
-        labels:
-          app.kubernetes.io/name: garage-init-and-create-secret
+          labels:
+            app.kubernetes.io/name: garage-init-and-create-secret
     spec:
       serviceAccountName: secret-creator-sa 
       restartPolicy: OnFailure
