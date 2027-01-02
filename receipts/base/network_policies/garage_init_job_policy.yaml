@@ -28,3 +28,25 @@ spec:
       ports:
         - protocol: TCP
           port: 443
+          
+---
+
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: garage-init-job-cilium-egress-test
+  namespace: receipt-dev
+spec:
+  endpointSelector:
+    matchLabels:
+      name: garage-init-and-create-secret
+  egress:
+    - toEntities:
+        - kube-apiserver
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: receipt-garage
+      toPorts:
+        - ports:
+            - port: "3903"
+              protocol: TCP
