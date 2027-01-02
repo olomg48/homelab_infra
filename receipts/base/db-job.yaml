@@ -9,7 +9,7 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: alembic-migrations
+        app.kubernetes.io/name: db-init-job
         app.kubernetes.io/part-of: receipt-tracker
     spec:
       restartPolicy: Never
