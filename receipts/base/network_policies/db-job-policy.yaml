@@ -5,7 +5,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: receipt-db-job
+      app.kubernetes.io/name: db-init-job
   policyTypes:
     - Ingress
     - Egress
