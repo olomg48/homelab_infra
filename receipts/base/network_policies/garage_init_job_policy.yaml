@@ -5,7 +5,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: garage-init-and-create-secret
+      name: garage-init-and-create-secret
   policyTypes:
     - Egress
   egress:
