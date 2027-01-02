@@ -12,8 +12,10 @@ spec:
   ingress:
     - from:
         - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: receipt-api
+            matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values: ["receipt-api", "db-init-job"]
       ports:
         - protocol: TCP
           port: 5432
