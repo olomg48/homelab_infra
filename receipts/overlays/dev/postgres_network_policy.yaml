@@ -13,7 +13,7 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: receipt-backend
+              app.kubernetes.io/name: receipt-api
       ports:
         - protocol: TCP
           port: 5432
